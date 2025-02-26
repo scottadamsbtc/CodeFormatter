@@ -1,0 +1,32 @@
+.claude
+# Python caches
+__pycache__/
+*.py[cod]
+CLAUDE.md
+.DS_Store
+# envs
+.venv/
+env/
+AGENTS.md
+# build artifacts
+build/
+dist/
+*.egg-info/
+downloads/
+site/
+# tools
+.mypy_cache/
+.pytest_cache/
+.hypothesis/
+.ropeproject
+.python-version
+profile_default/
+ipython_config.py
+docs/_build/
+target/
+pip-log.txt
+pip-delete-this-directory.txt
+coverage.xml
+*.cover
+*.py,cover
+nosetests.xml
