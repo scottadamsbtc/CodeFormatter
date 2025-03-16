@@ -26,7 +26,9 @@ def _normalize_indent(lines: List[str]) -> List[str]:
 
 def _tidy_block(block: List[str]) -> List[str]:
     # Remove trailing whitespace per line, normalize indent, ensure single trailing newline
-    cleaned = [_trim_trailing_ws(l) for l in block]
+    # Convert tabs in leading whitespace to 4 spaces to stabilize indent
+    cleaned = [l.replace("\t", "    ") for l in block]
+    cleaned = [_trim_trailing_ws(l) for l in cleaned]
     cleaned = _normalize_indent(cleaned)
     # collapse multiple blank lines at end
     while cleaned and cleaned[-1].strip() == "":
@@ -82,4 +84,3 @@ def format_markdown(text: str) -> str:
             # malformed fence; treat as prose
             out.extend(_trim_trailing_ws(l) for l in chunk)
     return "\n".join(out) + ("\n" if not text.endswith("\n") else "")
-
