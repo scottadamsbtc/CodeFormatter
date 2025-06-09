@@ -17,3 +17,8 @@ Usage
 Notes
 - This is a hobby project; no runtime guarantees.
 - No external deps required to run the basics.
+
+Roadmap
+- Language aware tweaks (rim whitespace in JS template literals safely)
+- Preserve deliberate blank lines inside code more smartly
+- Detect/normalize mixed fence styles (``` vs ~~~)
